@@ -14,13 +14,24 @@ aside,details{padding:18px}button,select,a{border:0;border-radius:11px;padding:1
 button:active,a:active{background:#38607e}button:disabled,select:disabled{opacity:.5;cursor:default}
 .primary{color:#082023;background:#71e6cf}select,aside button{width:100%;margin:5px 0 10px}label{display:block;font-size:14px}progress{width:100%;height:8px;accent-color:#66e2ce}p{margin:8px 0 14px}details{margin-top:16px}summary{cursor:pointer;font-weight:600}footer{margin-top:20px;font-size:14px}#qr img{max-width:100%;height:auto;margin:15px auto;border-radius:12px}#saved{margin-top:16px}#saved .row{padding:12px 0;border-top:1px solid #273547}#saved span{flex:1;min-width:190px}#status{padding:12px 2px;min-height:48px}input{width:20px;height:20px;vertical-align:middle}#pair{max-width:620px;margin:12px auto;text-align:center;padding:16px;background:#192b40;border-radius:15px}
 @media(max-width:850px){section{display:block}main{padding:14px}header{margin-bottom:12px}aside{padding:14px}header small{display:none}#saved button,#saved a{font-size:14px;padding:10px}#cover b{font-size:11px}}
+[hidden]{display:none!important}
+#stage{aspect-ratio:auto;background-color:black}
+#stage:before{display:block;content:"";padding-top:56.25%}
+#cover,video,#screen{top:0;left:0;bottom:0;right:0}
+video,#screen{position:absolute;width:100%;height:100%;object-fit:contain;background:#000;z-index:2}
+#screen{z-index:3;pointer-events:none}
+#tools{margin:10px 0;justify-content:flex-start}
+#receive,#again,.send{color:#061e25;background:#72e6d0}
+#pair button{margin:4px}#qr img{max-height:42vh;width:auto}
+#pair{padding:10px}#pairtext{margin:6px}
+#transfer{margin-bottom:10px}#saved .send{font-weight:750}
 </style>
 <main>
-<header><strong><b>◩</b> Abendblick</strong><small>Tagesschau mobil &nbsp; / &nbsp; Nur im Stand</small><button id="refresh">↻ Aktualisieren</button></header>
-<div id="pair" hidden><div id="qr"></div><p id="pairtext"></p><button id="cancel">Verbindung schließen</button></div>
+<header><strong><b>◩</b> Abendblick <small>2.0</small></strong><small>Tagesschau mobil &nbsp; / &nbsp; Nur im Stand</small><button id="receive">QR-Code anzeigen</button><button id="refresh">↻ Aktualisieren</button></header>
+<div id="pair" hidden><div id="qr"></div><p id="pairtext"></p><button id="again" hidden>Neuer QR-Code</button><button id="cancel">Verbindung schließen</button></div>
 <section><div>
-<div id="stage"><div id="cover"><svg viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><g transform="rotate(-24 250 250)"><circle cx="250" cy="250" r="235"/><ellipse cx="250" cy="250" rx="180" ry="235"/><ellipse cx="250" cy="250" rx="100" ry="235"/><path d="M250 15V485M15 250H485M48 130Q250 200 452 130M48 370Q250 300 452 370M110 62Q250 105 390 62M110 438Q250 395 390 438"/></g></svg><b>ARD &nbsp; / &nbsp; NACHRICHTEN</b><h1>Tagesschau</h1><div id="stamp">Sendung wird gesucht …</div></div><video controls playsinline hidden preload="metadata" id="movie"></video></div>
-<div id="status" role="status"></div><div class="row"><small id="now">Keine Wiedergabe</small><button id="stop" hidden>Schließen</button></div>
+<div id="stage"><div id="cover"><svg viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><g transform="rotate(-24 250 250)"><circle cx="250" cy="250" r="235"/><ellipse cx="250" cy="250" rx="180" ry="235"/><ellipse cx="250" cy="250" rx="100" ry="235"/><path d="M250 15V485M15 250H485M48 130Q250 200 452 130M48 370Q250 300 452 370M110 62Q250 105 390 62M110 438Q250 395 390 438"/></g></svg><b>ARD &nbsp; / &nbsp; NACHRICHTEN</b><h1>Tagesschau</h1><div id="stamp">Sendung wird gesucht …</div></div><video controls playsinline hidden preload="auto" id="movie"></video><canvas hidden id="screen"></canvas></div><div class="row" id="tools" hidden><button class="primary" id="start">▶ Video starten</button><button id="image">Nur Ton? Bild wechseln</button><button id="stop">Schließen</button></div>
+<div id="status" role="status"></div><div class="row"><small id="now">Keine Wiedergabe</small></div>
 </div><aside><b>SENDUNG</b>
 <label>Ausgabe<select id="edition"><option value="all">Neueste Tagesschau</option><option value="evening">20-Uhr-Ausgabe</option></select></label>
 <label>Qualität<select id="quality"><option value="xl">HD · 720p</option><option value="m">Kompakt · 360p</option><option value="s">Sparsam · 270p</option></select></label>
@@ -31,9 +42,9 @@ button:active,a:active{background:#38607e}button:disabled,select:disabled{opacit
 </aside></section>
 <div id="saved"></div>
 <details id="transfer"><summary>Vom iPhone zum Tesla</summary>
-<p>Am iPhone die Sendung in Safari speichern. Beide Geräte möglichst mit demselben WLAN verbinden. Im Tesla „Empfangen“ wählen, den QR-Code mit dem iPhone scannen und dort die gespeicherte Ausgabe senden. Beide Seiten offen lassen.</p>
+<p>Am iPhone die Sendung in Safari speichern. Beide Geräte möglichst mit demselben WLAN verbinden. Im Tesla „QR-Code anzeigen“ wählen, den QR-Code mit dem iPhone scannen und dort die gespeicherte Ausgabe senden. Beide Seiten offen lassen. Nach dem Empfang im Tesla „Video starten“ antippen. Eine gespeicherte Sendung lässt sich ohne erneutes Koppeln abspielen.</p>
 <p>Der Aufbau läuft über PeerJS Cloud und Google STUN und benötigt Internet. Dabei fallen IP-Adresse und Verbindungsdaten an. Das Video geht direkt per WebRTC zwischen den Geräten. Kein Relay. Manche Hotspots und Fahrzeugbrowser verhindern die Verbindung. Den QR-Code privat halten.</p>
-<button id="receive">Im Tesla empfangen</button></details>
+</details>
 <details><summary>Speicher und Wiedergabe</summary><p>Nur im geparkten Fahrzeug verwenden. Der Browser speichert bis zu zwei fertige Sendungen auf diesem Gerät und einen laufenden Download. Ein neuer Download ersetzt einen anderen angefangenen. Der Browser kann Daten bei Platzmangel löschen. „MP4“ sichert eine eigene Kopie, z. B. in Dateien auf dem iPhone.</p><p>Zum Abspielen ohne Netz die Seite vorab öffnen und offen lassen. Nach einem Neustart kann zum Laden der Seite Internet nötig sein. Falls der Browser den automatischen Start blockiert, im Video auf ▶ tippen.</p></details>
 <footer>Quelle: tagesschau.de · Inoffizieller Player <small id="engine">H.264 / AAC</small></footer>
 </main>
@@ -2402,7 +2413,7 @@ const $=id=>document.getElementById(id), v=$('movie'), say=t=>$('status').textCo
 when=d=>new Date(d).toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr',
 label=x=>when(x.date)+' · '+({xl:'HD',m:'360p',s:'270p'}[x.q]);
 let db,core,current,busy=false,abort,localURL,seq=0,files=[],partial,playing,peer,conn,rx;
-window.addEventListener('hashchange',()=>{if(!busy)location.reload()});
+window.addEventListener('hashchange',()=>{if(!busy||target)location.reload()});
 const target=/^#send=([a-f0-9]{32})$/.exec(location.hash);
 function setting(k,val){try{if(val===undefined)return localStorage.getItem('ab.'+k);localStorage.setItem('ab.'+k,val)}catch{}}
 function openDB(){return new Promise((ok,no)=>{
@@ -2416,20 +2427,52 @@ function store(fn,write=false){return new Promise((ok,no)=>{
 const range=id=>IDBKeyRange.bound([id,0],[id,Number.MAX_SAFE_INTEGER]);
 async function discard(x){await store((m,p)=>{m.delete(x.id);p.delete(range(x.id))},true)}
 async function blob(x){let parts=await store((m,p)=>p.getAll(range(x.id))),b=new Blob(parts,{type:'video/mp4'});if(b.size!==x.total)throw Error('Kopie unvollständig. Bitte löschen und neu laden.');return b}
-function stop(){v.pause();v.removeAttribute('src');v.load();v.hidden=true;$('stop').hidden=true;if(localURL)URL.revokeObjectURL(localURL);localURL=null;playing=null;$('now').textContent='Keine Wiedergabe'}
+const canvas=$('screen'),ctx=canvas.getContext('2d');let frameTimer=0,painted=-1;
+function render(){
+ if(canvas.hidden||v.readyState<2||!v.videoWidth||!v.videoHeight||painted===v.currentTime)return;
+ if(canvas.width!==v.videoWidth||canvas.height!==v.videoHeight){canvas.width=v.videoWidth;canvas.height=v.videoHeight}
+ try{ctx.drawImage(v,0,0);painted=v.currentTime}catch{mode(false);say('Bildmodus nicht verfügbar. Bitte lokal gespeicherte Ausgabe verwenden.')}
+}
+function mode(on){
+ clearInterval(frameTimer);canvas.hidden=!on;painted=-1;
+ $('image').textContent=on?'Standardbild':'Nur Ton? Bild wechseln';
+ if(on){render();frameTimer=setInterval(render,40)}
+}
+$('image').onclick=()=>{mode(canvas.hidden);setting('canvas',canvas.hidden?'0':'1')};
+$('screen').addEventListener('contextmenu',e=>e.preventDefault());
+function stop(){
+ mode(false);v.pause();v.removeAttribute('src');v.load();v.hidden=$('tools').hidden=true;$('cover').hidden=false;
+ if(localURL)URL.revokeObjectURL(localURL);localURL=null;playing=null;$('now').textContent='Keine Wiedergabe'
+}
 $('stop').onclick=stop;
-async function watch(x,online=false){
+function startMovie(){
+ if(!playing)return;
+ $('stage').scrollIntoView({block:'center'});
+ v.play().catch(e=>{if(e.name!=='AbortError')say('Video im geparkten Fahrzeug mit ▶ starten. Bei fehlendem Bild „Bild wechseln“ wählen.')})
+}
+$('start').onclick=()=>v.paused?startMovie():v.pause();
+v.onpause=()=>{$('start').textContent=v.ended?'▶ Noch einmal':'▶ Fortsetzen'};
+v.onended=()=>{$('start').textContent='▶ Noch einmal'};
+v.onplaying=()=>{$('start').textContent='Ⅱ Pause';if(!v.videoWidth||!v.videoHeight){let src=v.src;setTimeout(()=>{if(v.src===src&&!v.paused&&!v.videoWidth){v.pause();say('Keine Videospur erkannt. Bitte im Stand eine andere Qualität laden.')}},1600);return}
+ say('Wiedergabe · '+v.videoWidth+' × '+v.videoHeight+' Pixel'+(localURL?' · lokal':''))};
+v.onloadeddata=render;v.onseeked=render;
+async function watch(x,online=false,wait=false){
  stop();playing=x;let url=x.url;
  if(!online){let b=await blob(x);if(playing!==x)return;url=localURL=URL.createObjectURL(b)}
- v.src=url;v.hidden=$('stop').hidden=false;$('now').textContent=(online?'Stream · ':'Lokal · ')+label(x);
- try{await v.play()}catch(e){if(e.name==='NotAllowedError')say('Zum Start im Video auf ▶ tippen.')}
+ $('cover').hidden=true;v.hidden=$('tools').hidden=false;
+ $('now').textContent=(online?'Stream · ':'Lokal · ')+label(x);
+ v.src=url;v.load();mode(!online&&setting('canvas')==='1');
+ $('start').textContent='▶ Video starten';$('stage').scrollIntoView({block:'center'});
+ if(wait)say('Empfangen · Im geparkten Tesla auf „Video starten“ tippen.');
+ else startMovie()
 }
 v.onerror=()=>{if(v.hasAttribute('src'))say('Wiedergabe blockiert oder Format nicht unterstützt. Im Stand erneut versuchen.')};
-function fail(e){say(e.name==='QuotaExceededError'?'Speicher voll. Eine ältere Ausgabe löschen.':e.name==='AbortError'?'Download pausiert.':'Hinweis: '+e.message)}
+function fail(e){if((receiver||sending)&&!peer)endPair();say(e.name==='QuotaExceededError'?'Speicher voll. Eine ältere Ausgabe löschen.':e.name==='AbortError'?'Download pausiert.':'Hinweis: '+e.message)}
 const action=fn=>()=>Promise.resolve().then(fn).catch(fail);
 function buttons(){
- for(let k of ['edition','quality','refresh','receive'])$(k).disabled=busy;
+ for(let k of ['edition','quality','refresh'])$(k).disabled=busy;
  let same=current&&files.find(f=>f.id===current.id);
+ $('save').hidden=!!same&&!abort;
  $('save').disabled=!db||!current||!!same||(busy&&!abort);
  $('save').textContent=busy&&abort?'Ⅱ Pausieren':same?'✓ Gespeichert':partial&&current&&partial.id===current.id?'↓ Fortsetzen':'↓ Speichern & abspielen';
  $('play').disabled=!current||busy;$('play').textContent=same?'▶ Lokal ansehen':'▶ Direkt ansehen';
@@ -2443,11 +2486,11 @@ async function list(){
  let row=document.createElement('div');row.className='row';let text=document.createElement('span');text.textContent=label(x)+' · '+MB(x.n)+(x.done?'':' · pausiert');row.append(text);
  function add(title,fn){let b=document.createElement('button');b.textContent=title;b.onclick=action(fn);row.append(b)}
  if(x.done){
- if(target)add('An Tesla senden',()=>sendFile(x));
+ if(target){add('An Tesla senden',()=>sendFile(x));row.lastChild.className='send'}
  add('▶ Abspielen',()=>watch(x));add('MP4',async()=>{let a=document.createElement('a');a.href=URL.createObjectURL(await blob(x));a.download='Tagesschau-'+x.date+'-'+x.q+'.mp4';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)})
  }else if(x.url)add('Fortsetzen',()=>download(x,true));
  add('Löschen',async()=>{if(!busy&&confirm('Lokale Kopie löschen?')){await discard(x);await list()}});box.append(row)
- }buttons()
+ }buttons();updatePair()
 }
 async function timed(url,opts={},ms=9500){
  let c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);
@@ -2466,7 +2509,7 @@ async function refresh(){
  say('Ausgabe verfügbar.');
  try{x.total=Number((await timed(url,{method:'HEAD'})).headers.get('Content-Length'))||0}catch{}
  if(s!==seq||busy)return;$('size').textContent=x.total?MB(x.total)+' · MP4':'MP4 · Größe unbekannt';
- if($('auto').checked&&!target&&!playing&&(!partial||partial.date<=date))await download(x,false)
+ if($('auto').checked&&!peer&&!target&&!playing&&(!partial||partial.date<=date))await download(x,false)
  }catch(e){if(s!==seq)return;if(current)return fail(e);$('stamp').textContent='Keine aktuelle Verbindung';say(files.length?'Gespeicherte Sendung unten abspielen.':'ARD nicht erreichbar. Erneut aktualisieren.')}
 }
 function check(data,total){
@@ -2511,72 +2554,155 @@ $('play').onclick=action(()=>{let f=files.find(f=>f.id===current.id);return f?wa
 $('refresh').onclick=refresh;
 for(let k of ['quality','edition']){if(setting(k))$(k).value=setting(k);$(k).onchange=()=>{setting(k,$(k).value);refresh()}}
 $('auto').checked=setting('auto')==='1';$('auto').onchange=()=>{setting('auto',$('auto').checked?'1':'0');if($('auto').checked)refresh()};
+let pairTimer,idleTimer,sending=false,receiver=false,session=0;
 function note(t){$('pair').hidden=false;$('pairtext').textContent=t}
-function closePair(msg){
- let p=peer;peer=conn=rx=null;if(p)p.destroy();$('qr').textContent='';$('pair').hidden=true;
- if(busy&&!abort){busy=false;list().catch(fail)}if(msg)say(msg)
+function updatePair(){
+ $('receive').textContent=receiver?'Neuer QR-Code':'QR-Code anzeigen';
+ $('receive').disabled=false;
+ $('cancel').textContent=receiver?'Empfang beenden':peer?'Verbindung trennen':'Zurück zum Player';
+ $('cancel').hidden=!receiver&&!target&&!peer;
+ $('again').hidden=!receiver;
+ $('qr').hidden=!!conn;
+ $('pair').hidden=!receiver&&!target&&!peer;
+ document.querySelectorAll('.send').forEach(b=>{b.textContent=sending?'Übertragung abbrechen':conn?.open?'Erneut senden':'An Tesla senden'})
 }
-$('cancel').onclick=()=>closePair('Verbindung beendet.');
+function resetTransfer(){
+ clearTimeout(pairTimer);rx=null;sending=false;txFile=null;
+ if(!abort)busy=false;
+ buttons();updatePair()
+}
+function drop(msg){
+ let c=conn;conn=null;session++;resetTransfer();
+ if(c)try{c.close()}catch{}
+ if(!receiver){let p=peer;peer=null;if(p)p.destroy()}
+ updatePair();if(msg){note(msg);if(!receiver&&!target)$('pair').hidden=true}
+ if(db)list().catch(fail)
+}
+function endPair(msg){
+ clearTimeout(idleTimer);receiver=false;drop(msg);if(msg)say(msg)
+}
+function timeLimit(ms=45000){
+ clearTimeout(pairTimer);let token=session;
+ pairTimer=setTimeout(()=>{if(token===session)drop(receiver?'Keine Daten. QR-Code erneut scannen.':'Zeitüberschreitung. Erneut senden oder neuen Code scannen.')},ms)
+}
+$('cancel').onclick=()=>{if(!peer&&target){location.hash='';return}endPair(target?'Getrennt. Zum Wiederverbinden „An Tesla senden“ antippen.':'Empfang beendet. Für eine neue Kopplung QR-Code anzeigen.')};
 function setup(id){
  if(!window.Peer){let script=document.createElement('script');script.textContent=$('libs').textContent;document.head.append(script)}
- busy=true;seq++;buttons();note('Verbindung wird aufgebaut …');
- if(!window.RTCPeerConnection){closePair('WebRTC fehlt. Bitte direkt auf diesem Gerät laden.');throw Error('Dieser Browser unterstützt keine Direktübertragung.')}
+ if(!window.RTCPeerConnection)throw Error('Dieser Browser unterstützt keine Direktübertragung.');
  let p=peer=new Peer(id,{secure:true,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
- p.on('error',()=>{if(peer===p)closePair('Keine Verbindung. WLAN prüfen und erneut koppeln.')});
- setTimeout(()=>{if(peer===p&&!conn?.open)closePair('Zeit abgelaufen. Bitte erneut koppeln.')},120000);
- return p
+ p.on('error',e=>{if(peer!==p)return;
+ if(receiver&&p.open&&e.type!=='unavailable-id')drop('Verbindung verloren. Code nochmals scannen.');
+ else endPair(target?'Tesla nicht erreichbar. Neuen QR-Code im Tesla anzeigen und scannen.':'Kopplung fehlgeschlagen. Nochmals QR-Code anzeigen.')});
+ p.on('disconnected',()=>{if(p===peer&&!conn?.open)endPair('Verbindungsdienst getrennt. Bitte neu koppeln.')});
+ updatePair();return p
 }
 function bind(c,handler){
- conn=c;let chain=Promise.resolve();
- c.on('data',d=>{chain=chain.then(()=>conn===c&&handler(d)).catch(e=>{if(conn===c)closePair(e.message)})});
- c.on('close',()=>{if(conn===c)closePair('Übertragung beendet.')});
- c.on('error',()=>{if(conn===c)closePair('Übertragung unterbrochen.')})
+ conn=c;let chain=Promise.resolve();updatePair();timeLimit();
+ c.on('data',d=>{chain=chain.then(()=>conn===c&&handler(d)).catch(e=>{if(conn===c)drop(e.message+' Bitte erneut senden.')})});
+ function lost(){if(conn!==c)return;
+ if(receiver&&peer?.disconnected)return endPair('Verbindung verloren. Neuen QR-Code anzeigen.');
+ drop(receiver?'iPhone getrennt. Für eine neue Verbindung erneut scannen.':'Verbindung unterbrochen. „An Tesla senden“ tippen oder neuen Code scannen.')}
+ c.on('close',lost);c.on('error',lost)
 }
-$('receive').onclick=action(()=>{
- if(busy||!db)return;
+const blockSize=1048576,packet=12288;
+async function checksum(bytes){
+ let h=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')
+}
+function receive(){
+ if(abort){say('Zuerst den laufenden Download pausieren.');$('save').scrollIntoView({block:'center'});return}
+ if(!db)throw Error('Lokaler Speicher ist nicht verfügbar.');
+ if(rx&&!confirm('Übertragung abbrechen und neuen QR-Code erstellen?'))return;
+ endPair();$('qr').textContent='';receiver=true;note('QR-Code wird vorbereitet …');$('pair').scrollIntoView({block:'start'});
  let id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
  let p=setup('abend-'+id);
- p.on('open',()=>{let code=qrcode(0,'M');code.addData(location.href.split('#')[0]+'#send='+id);code.make();$('qr').innerHTML=code.createImgTag(5,20);note('Mit dem iPhone scannen und die gespeicherte Ausgabe wählen.');$('pair').scrollIntoView()});
+ idleTimer=setTimeout(()=>{if(peer===p&&!p.open)endPair('Keine Verbindung. QR-Code erneut anzeigen.')},25000);
+ p.on('open',()=>{if(p!==peer)return;clearTimeout(idleTimer);
+ let code=qrcode(0,'M');code.addData(location.href.split('#')[0]+'#send='+id);code.make();$('qr').innerHTML=code.createImgTag(5,20);note('Mit dem iPhone scannen und eine gespeicherte Ausgabe senden.');updatePair()});
  p.on('connection',c=>{
- if(conn){c.close();return}
- bind(c,async d=>{
- if(!rx){
- if(!d||!Number.isSafeInteger(d.date)||Math.abs(d.date-Date.now())>32*86400000||!['s','m','xl'].includes(d.q)||!Number.isSafeInteger(d.total)||d.total<12||d.total>9e8)throw Error('Ungültige Sendung.');
- let x={date:d.date,q:d.q,total:d.total,id:d.date+'-'+d.q,n:0};
- let old=files.find(f=>f.id===x.id);if(old){c.send('done');await watch(old);return}
- if(!confirm(label(x)+' · '+MB(x.total)+' empfangen?'))return closePair();
- if(partial)await discard(partial);rx={x,chunks:[],size:0};$('qr').textContent='';note('Empfange '+label(x));c.send('next');return
- }
- let {x,chunks}=rx;if(!(d instanceof ArrayBuffer)||d.byteLength>16384||!d.byteLength)throw Error('Übertragungsfehler');
- chunks.push(d);rx.size+=d.byteLength;
- if(rx.size>=1048576||x.n+rx.size>=x.total){
- let b=new Blob(chunks);if(!x.n)check(await b.arrayBuffer(),x.total);if(conn!==c)return;
- await append(x,b);rx.size=0;rx.chunks=[];note('Empfangen · '+MB(x.n)+' / '+MB(x.total));
- if(x.done){c.send('done');await list();await watch(x);return}c.send('next')
- }
- })
- })
-});
-async function sendFile(x){
- if(busy||!target)return;let p=setup('mobil-'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));$('pair').scrollIntoView();
- p.on('open',()=>{
- let c=p.connect('abend-'+target[1],{reliable:true});
- c.on('open',()=>{note('Im Tesla bestätigen …');c.send({date:x.date,q:x.q,total:x.total})});
- let pos=0,file;
- bind(c,async d=>{
- if(d==='done')return closePair('Im Tesla gespeichert.');
- if(d!=='next'||pos>=x.total)return;
- if(!file)file=await blob(x);
- let bytes=await file.slice(pos,pos+1048576).arrayBuffer();
- for(let i=0;i<bytes.byteLength;i+=12288)c.send(bytes.slice(i,i+12288));
- pos+=bytes.byteLength;note('Sende · '+MB(pos)+' / '+MB(x.total))
- })
+ if(p!==peer||rx||abort){c.close();return}
+ if(conn)drop();bind(c,d=>accept(c,d));note('iPhone verbunden. Warte auf die Sendung …')
  })
 }
+$('receive').onclick=$('again').onclick=action(receive);
+async function ready(c,x){
+ if(c!==conn)return;
+ resetTransfer();c.send('done');note('Im Tesla gespeichert. Die Verbindung bleibt für weitere Sendungen offen.');
+ await list();if(c!==conn)return;
+ await watch(x,false,true)
+}
+async function accept(c,d){
+ timeLimit();
+ if(!rx){
+ if(!d||d.v!==2||!Number.isSafeInteger(d.date)||Math.abs(d.date-Date.now())>32*86400000||!['s','m','xl'].includes(d.q)||!Number.isSafeInteger(d.total)||d.total<12||d.total>9e8)throw Error('Bitte beide Geräte aktualisieren.');
+ if(abort)throw Error('Download läuft noch.');
+ let x={date:d.date,q:d.q,total:d.total,id:d.date+'-'+d.q,n:0,checked:2};
+ let old=files.find(f=>f.date===x.date&&f.q===x.q&&f.total===x.total&&(f.checked===2||f.url));
+ if(old)return ready(c,old);
+ if(!confirm(label(x)+' · '+MB(x.total)+' empfangen?'+(partial?' Der angefangene Download wird ersetzt.':'')))return drop('Empfang abgelehnt. Zum Verbinden erneut scannen.');
+ busy=true;seq++;buttons();rx={x};if(partial)await discard(partial);
+ if(conn!==c)return;
+ let prev=files.find(f=>f.id===x.id);
+ if(prev)x.id+='-neu';
+ note('Empfange '+label(x));c.send('next');return
+ }
+ let state=rx,x=state.x;
+ if(!state.bytes){
+ if(!d||d.start!==x.n||typeof d.hash!=='string')throw Error('Block fehlt.');
+ state.hash=d.hash;state.bytes=new Uint8Array(Math.min(blockSize,x.total-x.n));state.pos=0;return
+ }
+ if(!(d instanceof ArrayBuffer)||d.byteLength!==Math.min(packet,state.bytes.length-state.pos))throw Error('Paket unvollständig.');
+ state.bytes.set(new Uint8Array(d),state.pos);state.pos+=d.byteLength;
+ if(state.pos!==state.bytes.length)return;
+ let bytes=state.bytes.buffer;
+ if(await checksum(bytes)!==state.hash)throw Error('Datenfehler beim Empfang.');
+ if(c!==conn)return;
+ if(!x.n)check(bytes,x.total);
+ await append(x,new Blob([bytes]));if(c!==conn)return;
+ state.bytes=null;note('Empfangen · '+MB(x.n)+' / '+MB(x.total));
+ if(x.done){
+ if(x.id.endsWith('-neu')){
+ let key=x.id.slice(0,-4);
+ let parts=await store((m,p)=>p.getAll(range(x.id)));
+ await store((m,p)=>{
+ p.delete(range(key));p.delete(range(x.id));m.delete(x.id);
+ let n=0;for(let part of parts){p.put(part,[key,n]);n+=part.size}
+ x.id=key;m.put(x,key)
+ },true)
+ }
+ return ready(c,x)
+ }
+ c.send('next')
+}
+let txFile,txPos,txItem;
+async function senderData(c,d){
+ if(!sending)return;
+ if(d==='done'){txFile=null;resetTransfer();note('Im Tesla bereit. Du kannst dieselbe oder eine andere Ausgabe erneut senden.');return}
+ if(d!=='next'||txPos>=txItem.total)throw Error('Unerwartete Antwort.');
+ timeLimit();let token=session;
+ if(!txFile)txFile=await blob(txItem);
+ let bytes=await txFile.slice(txPos,txPos+blockSize).arrayBuffer(),hash=await checksum(bytes);
+ if(c!==conn||session!==token)return;
+ c.send({start:txPos,hash});
+ for(let i=0;i<bytes.byteLength;i+=packet)c.send(bytes.slice(i,i+packet));
+ txPos+=bytes.byteLength;note('Sende · '+MB(txPos)+' / '+MB(txItem.total))
+}
+function sendFile(x){
+ if(sending){drop('Abgebrochen. Zum Wiederholen erneut senden.');return}
+ if(!target||abort){say('Bitte zuerst den Download pausieren.');$('save').scrollIntoView({block:'center'});return}
+ if(!conn?.open)endPair();
+ txItem=x;txPos=0;txFile=null;sending=true;busy=true;seq++;buttons();updatePair();timeLimit(90000);
+ note('Verbindung zum Tesla wird aufgebaut …');$('pair').scrollIntoView({block:'start'});
+ function start(c){if(conn!==c)return;note('Falls gefragt, Empfang im Tesla bestätigen.');c.send({v:2,date:x.date,q:x.q,total:x.total})}
+ if(conn?.open)return start(conn);
+ let p=setup('mobil-'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
+ p.on('open',()=>{if(p!==peer)return;
+ let c=p.connect('abend-'+target[1],{reliable:true});bind(c,d=>senderData(c,d));c.on('open',()=>start(c))})
+}
 (async()=>{
- try{core=(await WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABEQNgAAF/YAF/AX9gA39/fwF/AwQDAAECBQMBACAGCQF/AUGAgMAACwcrBAZtZW1vcnkCAAZidWZmZXIAAAhtZWRpYUVuZAABCndpbmRvd1NpemUAAgqwAgMIAEGAgMCAAAvPAQEDf0EAIQECQAJAIABB//+/f2pBi4BASQ0AQQAhAUEAKAKEgMCAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyQfDy0bMGRw0AQQAhAQNAIAFBCGogAEsNAiABQYCAwIAAaigAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyIgJBCEkNAiACIAFB/////wdzSw0CIAFBhIDAgABqIQMgAiABaiEBIAMoAAAiAkH/gfwHcUEIeCACQRh4Qf+B/AdxckH0wpHrBkcNAAsLIAEPC0EAC1QBAXxBgIAQRAAAAAAAAFBBIAC4RAAAAAAAQK9AoiABuEQAAAAAAADwP6CjIgMgA0QAAAAAAABQQWYb/AMgA0QAAAAAAAAQQWMbIgEgAiABIAJJGws='),c=>c.charCodeAt(0)))).instance.exports;$('engine').textContent='C / WASM · H.264 / AAC'}catch{}
+ try{core=(await WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABEQNgAAF/YAF/AX9gA39/fwF/AwQDAAECBQMBACAGCQF/AUGAgMAACwcrBAZtZW1vcnkCAAZidWZmZXIAAAhtZWRpYUVuZAABCndpbmRvd1NpemUAAgqwAgMIAEGAgMCAAAvPAQEDf0EAIQECQAJAIABB//+/f2pBi4BASQ0AQQAhAUEAKAKEgMCAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyQfDy0bMGRw0AQQAhAQNAIAFBCGogAEsNAiABQYCAwIAAaigAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyIgJBCEkNAiACIAFB/////wdzSw0CIAFBhIDAgABqIQMgAiABaiEBIAMoAAAiAkH/gfwHcUEIeCACQRh4Qf+B/AdxckH0wpHrBkcNAAsLIAEPC0EAC1QBAXxBgIAQRAAAAAAAAFBBIAC4RAAAAAAAQK9AoiABuEQAAAAAAADwP6CjIgMgA0QAAAAAAABQQWYb/AMgA0QAAAAAAAAQQWMbIgEgAiABIAJJGws='),c=>c.charCodeAt(0)))).instance.exports;$('engine').textContent='2.0 · C / WASM · H.264 / AAC'}catch{}
  try{await openDB();await list()}catch(e){db=null;$('saved').textContent='Lokaler Speicher nicht verfügbar. Direktwiedergabe verwenden.'}
- if(target){note('Gespeicherte Sendung unten mit „An Tesla senden“ auswählen. Die Kopplung nutzt PeerJS Cloud und Google STUN. Video direkt per WebRTC.');$('transfer').open=true}
- await refresh();setInterval(()=>{if(!document.hidden&&!busy&&!playing&&$('auto').checked&&!target)refresh()},600000)
+ if(target){$('receive').hidden=true;note('Gespeicherte Sendung unten mit „An Tesla senden“ auswählen. Die Kopplung nutzt PeerJS Cloud und Google STUN. Video direkt per WebRTC.');$('transfer').open=false}
+ await refresh();setInterval(()=>{if(!document.hidden&&!peer&&!busy&&!playing&&$('auto').checked&&!target)refresh()},600000)
 })().catch(fail)
 </script></html>
