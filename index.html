@@ -51,22 +51,25 @@ video,#screen{position:absolute;width:100%;height:100%;object-fit:contain;backgr
 #diag:not(:empty),#hint:not([hidden]){display:block;margin:6px auto 10px}
 #take,#direct{min-height:53px;max-width:96%}#decision{padding:10px 0}
 #pairtext{font-weight:600;color:white}
+#privacy{max-width:640px;margin:12px auto;padding:18px;border:1px solid #477591;border-radius:14px;background:#142b40}
+#privacy button{margin:4px} .sender #https,.sender #privacy{display:none!important}
+#secureHint{display:block;color:#a8d5ee;margin:8px 0}
 </style>
 <main>
-<header><strong><b>◩</b> Abendblick <small>2.3</small></strong><small>Tagesschau mobil &nbsp; / &nbsp; Nur im Stand</small><button id="receive">QR-Code anzeigen</button><button id="refresh">↻ Aktualisieren</button></header>
+<header><strong><b>◩</b> Abendblick <small>2.4</small></strong><small>Tagesschau mobil &nbsp; / &nbsp; Nur im Stand</small><button id="receive">Direkt per QR</button><button class="primary" id="https">HTTPS-Code</button><button id="refresh">↻ Aktualisieren</button></header>
 <div id="phone" hidden>
 <b>iPhone → Tesla</b>
 <h1>Sendung übertragen</h1>
 <label for="sourceChoice">Sendung auswählen</label><select id="sourceChoice"><option value="">Aktuelle Ausgabe</option></select>
-<button id="push" class="primary">An Tesla senden</button>
+<div id="secureHint" hidden>Über ppng.io · verschlüsselt. Internet auf beiden Geräten erforderlich. Der Dienst sieht IP-Adressen, Zeitpunkt und Datenmenge. Zusätzlich zum eventuellen Download wird das ganze Video hochgeladen.</div><button id="push" class="primary">An Tesla senden</button>
 <p id="info"></p>
 <div id="liveStatus"></div>
 <div id="options"></div>
 <small>Beide Seiten offen lassen. Nach der Übertragung im geparkten Tesla auf „Video starten“ tippen. Bluetooth überträgt nur den Ton.</small>
 </div>
-<div id="pair" hidden><div id="qr"></div><p id="pairtext" role="status"></p><small id="diag"></small>
+<div id="privacy" hidden><b>iPhone über HTTPS verbinden</b><p>Wenn die Direktverbindung scheitert, übermittelt ppng.io das verschlüsselte Video. Beide Geräte benötigen Internet. Der Dienst sieht IP-Adressen, Zeitpunkt und Datenmenge. Jede Seite überträgt ungefähr die volle Dateigröße. Für schwachen Mobilfunk die Sendung vorab im WLAN auf den Tesla übertragen. QR-Code privat halten.</p><button class="primary" id="agree">HTTPS-Code anzeigen</button> <button id="noThanks">Abbrechen</button></div><div id="pair" hidden><div id="qr"></div><p id="pairtext" role="status"></p><small id="diag"></small>
 <div id="decision" hidden><button class="primary" id="take">Sendung empfangen</button><button id="decline">Ablehnen</button></div>
-<div><button id="direct" class="primary" hidden></button><small id="hint" hidden>Alternative im Tesla · verbraucht Internetdaten und beendet die Kopplung. Es gilt die im Tesla gewählte Ausgabe und Qualität.</small></div><button id="again" hidden>Neuer QR-Code</button><button id="cancel">Verbindung schließen</button></div>
+<div><button id="direct" class="primary" hidden></button><small id="hint" hidden>Alternative im Tesla · verbraucht Internetdaten und beendet die Kopplung. Es gilt die im Tesla gewählte Ausgabe und Qualität.</small></div><button class="primary" id="alternate" hidden>Stattdessen HTTPS verwenden</button><button id="again" hidden>Neuer QR-Code</button><button id="cancel">Verbindung schließen</button></div>
 <div id="shelf"><div class="row"><strong>Auf diesem Gerät</strong><button id="rescan">↻ Speicher prüfen</button></div><small id="inventory" role="status">Lese Speicher …</small><div id="saved"></div></div>
 <section><div>
 <div id="stage"><div id="cover"><svg viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><g transform="rotate(-24 250 250)"><circle cx="250" cy="250" r="235"/><ellipse cx="250" cy="250" rx="180" ry="235"/><ellipse cx="250" cy="250" rx="100" ry="235"/><path d="M250 15V485M15 250H485M48 130Q250 200 452 130M48 370Q250 300 452 370M110 62Q250 105 390 62M110 438Q250 395 390 438"/></g></svg><b>ARD &nbsp; / &nbsp; NACHRICHTEN</b><h1>Tagesschau</h1><div id="stamp">Sendung wird gesucht …</div></div><video controls playsinline hidden preload="auto" id="movie"></video><canvas hidden id="screen"></canvas></div><div class="row" id="tools" hidden><button class="primary" id="start">▶ Video starten</button><button id="image">Nur Ton? Bild wechseln</button><button id="stop">Schließen</button></div>
@@ -81,11 +84,11 @@ video,#screen{position:absolute;width:100%;height:100%;object-fit:contain;backgr
 </aside></section>
 
 <details id="manual"><summary>Am iPhone an Tesla senden</summary>
-<p>Im Tesla „QR-Code anzeigen“ wählen. Den Code mit der iPhone-Kamera scannen und den Link in Safari öffnen. Oben muss „Sendung übertragen“ stehen. Alternativ den vollständigen QR-Link hier einfügen.</p>
+<p>Im Tesla „Direkt per QR“ wählen. Den Code mit der iPhone-Kamera scannen und den Link in Safari öffnen. Oben muss „Sendung übertragen“ stehen. Alternativ den vollständigen QR-Link hier einfügen.</p>
 <input id="pasteLink" type="url" aria-label="QR-Link" placeholder="QR-Link einfügen" style="width:100%;height:48px;font-size:16px;padding:8px"><button id="openLink">Zur Übertragung</button><div id="oneMore"></div></details>
 <details id="transfer"><summary>Vom iPhone zum Tesla</summary>
-<p>Eine Sendung kann vorab in Safari gespeichert werden. Beide Geräte möglichst mit demselben WLAN verbinden. Im Tesla „QR-Code anzeigen“ wählen, den QR-Code mit dem iPhone scannen und oben „An Tesla senden“ wählen. Beide Seiten offen lassen. Im Tesla „Sendung empfangen“ antippen. Nach dem Empfang im Tesla „Video starten“ antippen. Eine gespeicherte Sendung lässt sich ohne erneutes Koppeln abspielen.</p>
-<p>Der Aufbau läuft über PeerJS Cloud und Google STUN und benötigt Internet. Dabei fallen IP-Adresse und Verbindungsdaten an. Das Video geht direkt per WebRTC zwischen den Geräten. Kein Relay. Manche Hotspots und Fahrzeugbrowser verhindern die Verbindung. Den QR-Code privat halten.</p>
+<p>Eine Sendung kann vorab in Safari gespeichert werden. Beide Geräte möglichst mit demselben WLAN verbinden. Im Tesla „Direkt per QR“ wählen, den QR-Code mit dem iPhone scannen und oben „An Tesla senden“ wählen. Beide Seiten offen lassen. Im Tesla „Sendung empfangen“ antippen. Nach dem Empfang im Tesla „Video starten“ antippen. Eine gespeicherte Sendung lässt sich ohne erneutes Koppeln abspielen.</p>
+<p>Der Aufbau läuft über PeerJS Cloud und Google STUN und benötigt Internet. Dabei fallen IP-Adresse und Verbindungsdaten an. Im Direktmodus geht das Video per WebRTC zwischen den Geräten. Alternativ „HTTPS-Code“ wählen und den neuen Code scannen. Der HTTPS-Modus nutzt ppng.io mit Ende-zu-Ende-Verschlüsselung per AES-GCM. Manche Hotspots und Fahrzeugbrowser verhindern die Verbindung. Den QR-Code privat halten.</p>
 </details>
 <details><summary>Speicher und Wiedergabe</summary><p>Nur im geparkten Fahrzeug verwenden. Der Browser speichert bis zu zwei fertige Sendungen auf diesem Gerät und einen laufenden Download. Ein neuer Download ersetzt einen anderen angefangenen. Der Browser kann Daten bei Platzmangel löschen. „MP4“ sichert eine eigene Kopie, z. B. in Dateien auf dem iPhone.</p><p>Zum Abspielen ohne Netz die Seite vorab öffnen und offen lassen. Nach einem Neustart kann zum Laden der Seite Internet nötig sein. Falls der Browser den automatischen Start blockiert, im Video auf ▶ tippen.</p></details>
 <footer>Quelle: tagesschau.de · Inoffizieller Player <small id="engine">H.264 / AAC</small></footer>
@@ -2456,12 +2459,139 @@ when=d=>new Date(d).toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digi
 label=x=>when(x.date)+' · '+({xl:'HD',m:'360p',s:'270p'}[x.q]);
 let db,core,current,busy=false,abort,localURL,seq=0,files=[],partial,playing,peer,conn,rx;
 window.addEventListener('hashchange',()=>{if(!busy||target)location.reload()});
-const target=/^#send=([a-f0-9]{32})$/i.exec(location.hash);
+const relayTarget=/^#relay=([a-f0-9]{64})$/i.exec(location.hash);
+const bridgeSize=512*1024,encoder=new TextEncoder(),decoder=new TextDecoder();
+let bridge=null,relayUsed=false;
+function hexToken(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('')}
+function askBridge(){
+ $('privacy').hidden=false;$('privacy').scrollIntoView({block:'center'})
+}
+$('https').onclick=$('alternate').onclick=askBridge;
+$('noThanks').onclick=()=>{$('privacy').hidden=true};
+$('agree').onclick=()=>{$('privacy').hidden=true;bridgeReceive().catch(fail)};
+function stopBridge(){
+ let b=bridge;bridge=null;
+ if(b){b.controller.abort();if(conn===b)conn=null}
+}
+function validBridge(b){
+ if(bridge!==b||b.controller.signal.aborted)throw new DOMException('Beendet','AbortError')
+}
+async function makeBridge(secret){
+ if(!crypto.subtle)throw Error('Dieser Browser unterstützt keine verschlüsselte Übertragung.');
+ let b=bridge={controller:new AbortController(),reply:null,send(msg){this.reply=msg},close(){this.controller.abort()}};
+ const raw=Uint8Array.from(secret.match(/../g),s=>parseInt(s,16));
+ b.key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ b.path=await checksum(encoder.encode('abendblick-v24-path-'+secret));
+ validBridge(b);return b
+}
+async function pipe(b,which,payload,ms=90000){
+ validBridge(b);
+ let route=await checksum(encoder.encode(b.path+'/'+which)),url='https://ppng.io/ab24-'+route;
+ let put=payload!==undefined,options={credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
+ let additionalData=encoder.encode(which);
+ if(put){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=payload instanceof ArrayBuffer?payload:encoder.encode(JSON.stringify(payload));
+  const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData},b.key,data);
+  options.method='POST';options.body=new Blob([iv,sealed])
+ }
+ validBridge(b);
+ let ctrl=new AbortController(),cancel=()=>ctrl.abort(),timer=setTimeout(cancel,ms);
+ b.controller.signal.addEventListener('abort',cancel);options.signal=ctrl.signal;
+ try{
+  let res=await fetch(url,options);
+  if(!res.ok)throw Error('HTTPS-Dienst meldet '+res.status);
+  if(put){let text=await res.text();if(text.includes('[ERROR]'))throw Error('Übertragung abgelehnt.');return}
+  let max=which.includes('/block/')?bridgeSize+28:4096;
+  if(+res.headers.get('Content-Length')>max)throw Error('Block zu groß.');
+  let bytes=await res.arrayBuffer();validBridge(b);
+  if(bytes.byteLength<29||bytes.byteLength>max)throw Error('Unvollständige Übertragung.');
+  let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData},b.key,bytes.slice(12));
+  validBridge(b);return which.includes('/block/')?clear:JSON.parse(decoder.decode(clear))
+ }finally{clearTimeout(timer);b.controller.signal.removeEventListener('abort',cancel)}
+}
+function bridgeError(e,b){
+ if(b!==bridge)return;
+ let msg=e.name==='AbortError'?'Zeitüberschreitung':e.name==='QuotaExceededError'?'Speicher voll':e.name==='OperationError'?'Datenprüfung fehlgeschlagen':e.message;
+ endPair('HTTPS · '+msg+'. Bitte im Tesla neuen HTTPS-Code anzeigen und erneut scannen.');
+ list().catch(fail)
+}
+async function bridgeReceive(){
+ if(!db||abort||rx||offerDecision){say('Bitte den laufenden Vorgang zuerst beenden.');return}
+ endPair();receiver=true;fallbackShown=false;updatePair();
+ let secret=hexToken(32),b;
+ try{
+  b=await makeBridge(secret);
+  if(!window.qrcode){let script=document.createElement('script');script.textContent=$('libs').textContent;document.head.append(script)}
+  let code=qrcode(0,'M');code.addData(location.origin+location.pathname+'?v=2.4&phone=1#relay='+secret);code.make();
+  $('qr').innerHTML=code.createImgTag(5,20);$('qr').hidden=false;
+  note('HTTPS-Code scannen und am iPhone „Verschlüsselt senden“ wählen. Beide Seiten offen lassen.');
+  diagnostic('HTTPS · ppng.io · Warte auf iPhone');$('pair').scrollIntoView({block:'start'});
+  let offer;
+  for(let i=0;i<10&&!offer;i++){
+   try{offer=await pipe(b,'offer',undefined,55000)}
+   catch(e){validBridge(b);if(e.name!=='AbortError'&&e.message!=='HTTPS-Dienst meldet 504')throw e}
+  }
+  validBridge(b);if(!offer||!/^[0-9a-f]{32}$/.test(offer.batch))throw Error('Kein Angebot');
+  let tag=offer.batch;conn=b;updatePair();diagnostic('HTTPS · Angebot entschlüsselt');
+  await accept(b,offer);validBridge(b);clearTimeout(pairTimer);
+  if(b.reply==='done'||b.reply==='stored'){
+   await pipe(b,tag+'/accept',{status:b.reply});validBridge(b);finishBridge();return
+  }
+  if(!rx)throw Error('Empfang nicht bereit');
+  let x=rx.x;
+  await pipe(b,tag+'/accept',{status:'start',offset:x.n});validBridge(b);
+  while(x.n<x.total){
+   const pos=x.n;
+   let bytes=await pipe(b,tag+'/block/'+pos);validBridge(b);
+   if(bytes.byteLength!==Math.min(bridgeSize,x.total-pos))throw Error('Falsche Blockgröße');
+   if(pos===0)check(bytes,x.total);
+   await commitBlock(b,x,bytes);
+   validBridge(b);
+   if(!x.done)diagnostic('HTTPS · '+Math.floor(100*x.n/x.total)+' % gespeichert')
+  }
+  await pipe(b,tag+'/result',{status:b.reply},25000);
+  validBridge(b);finishBridge()
+ }catch(e){if(b&&b===bridge&&b.reply==='done'){finishBridge();return}if(b)bridgeError(e,b);else fail(e)}
+}
+function finishBridge(){
+ endPair();say('Auf diesem Gerät gespeichert. Im Stand „Video starten“ oder „Abspielen“ wählen.')
+}
+async function bridgeSend(x){
+ relayUsed=true;let b;
+ endPair();busy=true;sending=true;seq++;buttons();updatePair();
+ try{
+  b=await makeBridge(relayTarget[1]);updatePair();
+  let tag=hexToken(16);
+  say('Sende Angebot an den Tesla …');note('Bitte am Tesla „Sendung empfangen“ antippen.');
+  await pipe(b,'offer',{batch:tag,v:3,date:x.date,q:x.q,total:x.total,resume:true,source:String(x.saved)+'-'+x.id},45000);
+  let reply=await pipe(b,tag+'/accept',undefined,130000);
+  validBridge(b);
+  if(reply.status==='start'){
+   let n=reply.offset;
+   if(!Number.isSafeInteger(n)||n<0||n>=x.total||n%bridgeSize)throw Error('Startposition ungültig');
+   let f=await blob(x);
+   while(n<x.total){
+    validBridge(b);
+    let bytes=await f.slice(n,n+bridgeSize).arrayBuffer();
+    await pipe(b,tag+'/block/'+n,bytes);validBridge(b);
+    n+=bytes.byteLength;$('bar').value=n/x.total;say('HTTPS · '+MB(n)+' von '+MB(x.total));note('Verschlüsselte Übertragung läuft. Safari offen lassen.')
+   }
+   say('Warte auf Speicherbestätigung …');reply=await pipe(b,tag+'/result',undefined,40000)
+  }
+  validBridge(b);
+  if(!['done','stored'].includes(reply.status))throw Error('Empfang wurde nicht bestätigt');
+  endPair('Im Tesla gespeichert. Dort „Video starten“ wählen. Für weitere Sendungen einen neuen HTTPS-Code scannen.')
+ }catch(e){if(b)bridgeError(e,b);else{endPair();fail(e)}}
+}
+
+const target=relayTarget||/^#send=([a-f0-9]{32})$/i.exec(location.hash);
 $('openLink').onclick=()=>{
- let m=$('pasteLink').value.trim().match(/#send=([a-f0-9]{32})$/i);
+ let m=$('pasteLink').value.trim().match(/#(?:send=[a-f0-9]{32}|relay=[a-f0-9]{64})$/i);
  if(!m){$('oneMore').textContent='Der QR-Link ist unvollständig. Bitte neu scannen.';return}
- location.href=location.pathname+'?v=2.3&phone=1#send='+m[1].toLowerCase()
+ location.href=location.pathname+'?v=2.4&phone=1'+m[0].toLowerCase()
 };
+if(relayTarget)history.replaceState(null,'',location.pathname+'?v=2.4&phone=1');
 if(!target&&new URLSearchParams(location.search).has('phone')){
  document.querySelector('section').hidden=true;$('manual').open=true;
  $('oneMore').textContent='Kopplungscode fehlt. Bitte den vollständigen QR-Link mit Safari öffnen.'
@@ -2594,7 +2724,7 @@ async function refresh(){
  say(target&&choice.value?'Gespeicherte Sendung ausgewählt.':'Ausgabe verfügbar.');
  try{x.total=Number((await timed(url,{method:'HEAD'})).headers.get('Content-Length'))||0}catch{}
  if(s!==seq||busy)return;localOption();$('size').textContent=x.total?MB(x.total)+' · MP4':'MP4 · Größe unbekannt';
- if($('auto').checked&&!peer&&!target&&!playing&&(!partial||partial.date<=date))await download(x,false)
+ if($('auto').checked&&!bridge&&!peer&&!target&&!playing&&(!partial||partial.date<=date))await download(x,false)
  }catch(e){if(s!==seq)return;if(current)return fail(e);$('stamp').textContent='Keine aktuelle Verbindung';say(files.length?(target?'Gespeicherte Ausgabe zum Senden auswählen.':'Gespeicherte Sendung unten abspielen.'):'ARD nicht erreichbar. Erneut aktualisieren.')}
 }
 function check(data,total){
@@ -2609,7 +2739,7 @@ async function append(x,b){
  $('bar').value=x.n/x.total;say(MB(x.n)+' von '+MB(x.total)+' · '+Math.floor(100*x.n/x.total)+' %')
 }
 async function download(item,start){
- if(offerDecision){note('Bitte zuerst die angebotene Sendung annehmen oder ablehnen.');$('decision').scrollIntoView();return}if(busy||!db)return;let cached=files.find(f=>f.id===item.id);if(cached)return start?watch(cached):undefined;
+ if(bridge&&!target){note('Zuerst HTTPS-Empfang beenden.');return}if(offerDecision){note('Bitte zuerst die angebotene Sendung annehmen oder ablehnen.');$('decision').scrollIntoView();return}if(busy||!db)return;let cached=files.find(f=>f.id===item.id);if(cached)return start?watch(cached):undefined;
  busy=true;seq++;abort=new AbortController();let signal=abort.signal;buttons();
  try{
  let x={...item,n:0};say('Download wird vorbereitet …');if(!x.total)x.total=Number((await timed(x.url,{method:'HEAD'})).headers.get('content-length'));
@@ -2681,7 +2811,7 @@ function clearLinks(keep=null){
 }
 function unsuccessful(){
  let detail=Array.from(attempts).map(c=>trace(c)).join(' / ')||lastFailure;
- clearLinks();drop('Keine direkte Datenverbindung. Beide Geräte im selben WLAN ausprobieren.');
+ clearLinks();drop('Keine direkte Datenverbindung. Bitte „Stattdessen HTTPS verwenden“ wählen und den neuen Code scannen.');
  diagnostic('Verbindungsaufbau fehlgeschlagen · '+detail);
  fallbackShown=true;localOption()
 }
@@ -2748,11 +2878,13 @@ function offerFile(c){
 
 function note(t){$('pair').hidden=false;$('pairtext').textContent=t}
 function updatePair(){
- $('receive').textContent=receiver?'Neuer QR-Code':'QR-Code anzeigen';
+ $('receive').textContent=receiver&&!bridge?'Neuer Direktcode':'Direkt per QR';
+ $('alternate').hidden=!!target||!!bridge||!receiver||!!rx||!!offerDecision;
+ $('https').disabled=!!rx||!!abort;
  $('receive').disabled=false;
- $('cancel').textContent=receiver?'Empfang beenden':peer?'Verbindung trennen':'Zurück zum Player';
+ $('cancel').textContent=receiver?'Empfang beenden':peer||bridge?'Verbindung trennen':'Zurück zum Player';
  $('cancel').hidden=!receiver&&!target&&!peer;
- $('again').hidden=!receiver;
+ $('again').hidden=!receiver||!!bridge;
  $('qr').hidden=!!conn||attempts.size>0;localOption();
  $('pair').hidden=!receiver&&!target&&!peer;
  phoneState()
@@ -2763,7 +2895,7 @@ function resetTransfer(){
  buttons();updatePair()
 }
 function drop(msg){
- let c=conn;conn=null;session++;clearLinks();settleOffer(false);resetTransfer();
+ let c=conn;stopBridge();conn=null;session++;clearLinks();settleOffer(false);resetTransfer();
  if(c)try{c.close()}catch{}
  if(!receiver){let p=peer;peer=null;if(p)p.destroy()}
  updatePair();if(msg){if(target)say(msg);note(!target&&files.length&&!rx?'Gespeicherte Sendungen bleiben unter „Auf diesem Gerät“ abspielbar. '+msg:msg);if(!receiver&&!target)$('pair').hidden=true}
@@ -2773,10 +2905,11 @@ function endPair(msg){
  clearTimeout(idleTimer);receiver=false;fallbackShown=false;drop(msg);diagnostic('');if(msg)say(msg)
 }
 function timeLimit(ms=45000){
+ if(bridge)return;
  clearTimeout(pairTimer);let token=session;
  pairTimer=setTimeout(()=>{if(token===session)drop(receiver?'Keine Daten. QR-Code erneut scannen.':'Zeitüberschreitung. Erneut senden oder neuen Code scannen.')},ms)
 }
-$('cancel').onclick=()=>{if(!peer&&target){location.replace(location.pathname+'?v=2.3');return}endPair(target?'Getrennt. Zum Wiederverbinden „An Tesla senden“ antippen.':'Empfang beendet. Für eine neue Kopplung QR-Code anzeigen.')};
+$('cancel').onclick=()=>{if(!peer&&!bridge&&target){location.replace(location.pathname+'?v=2.4');return}endPair(relayTarget?'Getrennt. Bitte neuen HTTPS-Code scannen.':target?'Getrennt. Zum Wiederverbinden „An Tesla senden“ antippen.':'Empfang beendet. Für eine neue Kopplung QR-Code anzeigen.')};
 function setup(id){
  if(!window.Peer){let script=document.createElement('script');script.textContent=$('libs').textContent;document.head.append(script)}
  if(!window.RTCPeerConnection)throw Error('Dieser Browser unterstützt keine Direktübertragung.');
@@ -2819,10 +2952,10 @@ function receive(){
  let p=setup('abend-'+id);
  idleTimer=setTimeout(()=>{if(peer===p&&!p.open)endPair('Keine Verbindung. QR-Code erneut anzeigen.')},25000);
  p.on('open',()=>{if(p!==peer)return;clearTimeout(idleTimer);
- let code=qrcode(0,'M');code.addData(location.origin+location.pathname+'?v=2.3&phone=1#send='+id);code.make();$('qr').innerHTML=code.createImgTag(5,20);note('Mit der iPhone-Kamera scannen. In Safari oben „An Tesla senden“ antippen.');updatePair()});
+ let code=qrcode(0,'M');code.addData(location.origin+location.pathname+'?v=2.4&phone=1#send='+id);code.make();$('qr').innerHTML=code.createImgTag(5,20);note('Mit der iPhone-Kamera scannen. In Safari oben „An Tesla senden“ antippen.');updatePair()});
  p.on('connection',c=>{
  if(p!==peer||rx||abort||offerDecision){c.close();return}
- if(c.serialization!=='raw'){c.close();note('Bitte den neuen QR-Code mit Safari öffnen. Beide Seiten benötigen Version 2.3.');return}
+ if(c.serialization!=='raw'){c.close();note('Bitte den neuen QR-Code mit Safari öffnen. Beide Seiten benötigen Version 2.4.');return}
  if(conn)drop();
  beginLink(p,c.peer);tryChannel(c)
  })
@@ -2859,11 +2992,14 @@ async function accept(c,d){
   try{await blob(old)}catch{old=null}
   if(c!==conn)return;if(old){busy=true;seq++;buttons();return ready(c,old)}
  }
- let resume=partial&&!partial.url&&partial.checked===2&&partial.date===x.date&&partial.q===x.q&&partial.total===x.total&&partial.n>0&&partial.n%blockSize===0&&d.resume&&partial.source===d.source&&d.source;
+ let resume=partial&&!partial.url&&partial.checked===2&&partial.date===x.date&&partial.q===x.q&&partial.total===x.total&&partial.n>0&&partial.n%(c===bridge?bridgeSize:blockSize)===0&&d.resume&&partial.source===d.source&&d.source;
  
  let ok=await confirmOffer(x,resume);
  if(conn!==c)return;
- if(!ok)return drop('Empfang abgelehnt. Zum Verbinden erneut scannen.');
+ if(!ok){
+ if(c===bridge){try{await pipe(c,d.batch+'/accept',{status:'declined'},5000)}catch{}if(c===bridge)endPair('Empfang abgelehnt.');return}
+ return drop('Empfang abgelehnt. Zum Verbinden erneut scannen.')
+ }
  timeLimit();
  busy=true;seq++;buttons();
  if(resume)x={...partial};else if(d.resume&&typeof d.source==='string'&&d.source.length<=80)x.source=d.source;
@@ -2885,9 +3021,12 @@ async function accept(c,d){
  if(await checksum(bytes)!==state.hash)throw Error('Datenfehler beim Empfang.');
  if(c!==conn)return;
  if(!x.n)check(bytes,x.total);
+ return commitBlock(c,x,bytes)
+}
+async function commitBlock(c,x,bytes){
  await append(x,new Blob([bytes]));
  if(!x.done&&c!==conn)return;
- state.bytes=null;if(c===conn)note('Empfangen · '+MB(x.n)+' / '+MB(x.total));
+ if(c===conn&&rx)rx.bytes=null;if(c===conn)note('Empfangen · '+MB(x.n)+' / '+MB(x.total));
  if(x.done){
  if(x.id.endsWith('-neu')){
  let key=x.id.slice(0,-4);
@@ -2927,7 +3066,8 @@ async function senderData(c,d){
  txPos+=bytes.byteLength;if(txPos===txItem.total){$('bar').value=1;say('Daten gesendet · warte auf Bestätigung vom Tesla …');note('Bitte beide Seiten offen lassen, bis der Tesla die Sendung bestätigt.');return}$('bar').value=txPos/txItem.total;say('Sende an Tesla · '+Math.floor(100*txPos/txItem.total)+' %');note('Sende · '+MB(txPos)+' / '+MB(txItem.total))
 }
 function sendFile(x){
- if(sending){drop('Abgebrochen. Zum Wiederholen erneut senden.');return}
+ if(sending){endPair('Abgebrochen. Bitte einen neuen Code scannen.');return}
+ if(relayTarget)return bridgeSend(x);
  if(!target||abort){say('Bitte zuerst den Download pausieren.');$('save').scrollIntoView({block:'center'});return}
  if(!conn?.open)endPair();
  txItem=x;txPos=0;txFile=null;sending=true;busy=true;seq++;buttons();updatePair();timeLimit(90000);
@@ -2947,11 +3087,13 @@ function phoneSetup(){
  $('liveStatus').append($('bar'),$('status'));
  $('options').append($('edition').parentNode,$('quality').parentNode,$('size'));
  $('phone').after($('pair'));
- note('QR-Code erkannt. Die Verbindung wird beim Senden über PeerJS Cloud und Google STUN aufgebaut.');
+ $('secureHint').hidden=!relayTarget;
+ note(relayTarget?'HTTPS-Code erkannt. Zum Senden Safari offen lassen.':'Direktcode erkannt. Die Verbindung wird beim Senden über PeerJS Cloud und Google STUN aufgebaut.');
  choice.onchange=phoneState;
  $('push').onclick=action(async()=>{
   if(abort){abort.abort();return}
-  if(sending){drop('Abgebrochen. Du kannst erneut senden.');return}
+  if(sending){endPair('Abgebrochen. Bitte einen neuen Code im Tesla anzeigen und scannen.');return}
+  if(relayUsed){note('Im Tesla oben „HTTPS-Code“ wählen und den neuen Code mit der iPhone-Kamera scannen.');$('pair').scrollIntoView({block:'center'});return}
   if(pending||busy)return;
   pending=true;
   try{
@@ -2985,7 +3127,7 @@ function phoneState(){
  let item=files.find(f=>f.id===choice.value),cached=item||files.find(f=>f.id===current?.id);
  $('options').hidden=!!item;
  choice.disabled=busy;
- $('push').textContent=abort?'Download pausieren':sending?'Übertragung abbrechen':conn?.open?'Erneut an Tesla senden':'An Tesla senden';
+ $('push').textContent=abort?'Download pausieren':sending?'Übertragung abbrechen':relayUsed?'Neuen Code scannen · Hilfe':relayTarget?'Verschlüsselt senden':conn?.open?'Erneut an Tesla senden':'An Tesla senden';
  $('info').textContent=cached?'Auf dem iPhone gespeichert · '+MB(cached.total):'Die App lädt die Sendung zuerst auf das iPhone und sendet sie dann automatisch. Auch über Mobilfunk.';
  choice.options[0].textContent=current?'ARD · '+label(current):'Aktuelle Ausgabe laden';
  if(!busy)$('bar').value=cached?1:partial&&partial.id===current?.id?partial.n/partial.total:0;
@@ -2995,9 +3137,9 @@ let storageDone,storageReady=new Promise(r=>storageDone=r);
 phoneSetup();
 
 (async()=>{
- try{core=(await WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABEQNgAAF/YAF/AX9gA39/fwF/AwQDAAECBQMBACAGCQF/AUGAgMAACwcrBAZtZW1vcnkCAAZidWZmZXIAAAhtZWRpYUVuZAABCndpbmRvd1NpemUAAgqwAgMIAEGAgMCAAAvPAQEDf0EAIQECQAJAIABB//+/f2pBi4BASQ0AQQAhAUEAKAKEgMCAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyQfDy0bMGRw0AQQAhAQNAIAFBCGogAEsNAiABQYCAwIAAaigAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyIgJBCEkNAiACIAFB/////wdzSw0CIAFBhIDAgABqIQMgAiABaiEBIAMoAAAiAkH/gfwHcUEIeCACQRh4Qf+B/AdxckH0wpHrBkcNAAsLIAEPC0EAC1QBAXxBgIAQRAAAAAAAAFBBIAC4RAAAAAAAQK9AoiABuEQAAAAAAADwP6CjIgMgA0QAAAAAAABQQWYb/AMgA0QAAAAAAAAQQWMbIgEgAiABIAJJGws='),c=>c.charCodeAt(0)))).instance.exports;$('engine').textContent='2.3 · C / WASM · H.264 / AAC'}catch{}
+ try{core=(await WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABEQNgAAF/YAF/AX9gA39/fwF/AwQDAAECBQMBACAGCQF/AUGAgMAACwcrBAZtZW1vcnkCAAZidWZmZXIAAAhtZWRpYUVuZAABCndpbmRvd1NpemUAAgqwAgMIAEGAgMCAAAvPAQEDf0EAIQECQAJAIABB//+/f2pBi4BASQ0AQQAhAUEAKAKEgMCAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyQfDy0bMGRw0AQQAhAQNAIAFBCGogAEsNAiABQYCAwIAAaigAACICQf+B/AdxQQh4IAJBGHhB/4H8B3FyIgJBCEkNAiACIAFB/////wdzSw0CIAFBhIDAgABqIQMgAiABaiEBIAMoAAAiAkH/gfwHcUEIeCACQRh4Qf+B/AdxckH0wpHrBkcNAAsLIAEPC0EAC1QBAXxBgIAQRAAAAAAAAFBBIAC4RAAAAAAAQK9AoiABuEQAAAAAAADwP6CjIgMgA0QAAAAAAABQQWYb/AMgA0QAAAAAAAAQQWMbIgEgAiABIAJJGws='),c=>c.charCodeAt(0)))).instance.exports;$('engine').textContent='2.4 · C / WASM · H.264 / AAC'}catch{}
  try{await openDB();await list()}catch(e){db=null;$('inventory').textContent='Lokaler Speicher nicht verfügbar. Direktwiedergabe verwenden.'}
  loadingDB=false;storageDone();if(target)updatePair();
- await refresh();setInterval(()=>{if(!document.hidden&&!peer&&!busy&&!playing&&$('auto').checked&&!target)refresh()},600000)
+ await refresh();setInterval(()=>{if(!document.hidden&&!bridge&&!peer&&!busy&&!playing&&$('auto').checked&&!target)refresh()},600000)
 })().catch(fail)
 </script></html>
